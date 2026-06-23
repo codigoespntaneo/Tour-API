@@ -7,7 +7,7 @@ Una Plataforma desarrollada para una API REST completa utilizando FastAPI y una 
 ---
 
 ## Estructura de carpetas
-
+```
 proyecto/
 │
 ├── backend/
@@ -22,10 +22,10 @@ proyecto/
 │   └── app.js
 │
 └── README.md
-
+```
 ---
 
-##Tecnologías utilizadas
+## Tecnologías utilizadas
 🔙 Backend (FastAPI):
 Responsable de:
 
@@ -42,12 +42,12 @@ Consumo de la API
 Mostrar y manipular datos
 Interacción con formularios y botones
 
-##Instalación en local
+## Instalación en local
 
-##Configuración del entorno
+## Configuración del entorno
 
-##Ejemplos de uso
+## Ejemplos de uso
 
-##Capturas de pantalla
+## Capturas de pantalla
 
-##Documentación de endpoints
+## Documentación de endpoints
