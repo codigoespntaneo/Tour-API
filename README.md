@@ -29,18 +29,18 @@ proyecto/
 🔙 Backend (FastAPI):
 Responsable de:
 
-Exponer la API REST
-Gestionar datos
-Implementar CRUD
-Documentación automática
+- Exponer la API REST
+- Gestionar datos
+- Implementar CRUD
+- Documentación automática
 
 🌐 Frontend (HTML + CSS + JS):
 Responsable de:
 
-Interfaz de usuario
-Consumo de la API
-Mostrar y manipular datos
-Interacción con formularios y botones
+- Interfaz de usuario
+- Consumo de la API
+- Mostrar y manipular datos
+- Interacción con formularios y botones
 
 ## Instalación en local
 
