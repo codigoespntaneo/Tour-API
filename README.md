@@ -106,12 +106,12 @@ proyecto/
                       └── test_sql_model_mountain_repository.py
 |
 |
-├── Mountains-API/
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-│
-└── README.md
+└── Mountains-API/
+    ├── index.html
+    ├── styles.css
+    └── app.js
+    └── README.md
+
 ```
 ---
 
