@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montañas · Cliente REST</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- 🧭 CABECERA PRINCIPAL -->
+  <header class="topbar" role="banner">
+    <div class="topbar__brand">
+      <span class="topbar__dot" aria-hidden="true"></span>
+
+      <h1>
+        Montañas
+        <span class="topbar__slash">/</span>
+        <span class="topbar__sub">cliente REST</span>
+      </h1>
+    </div>
+
+    <div class="topbar__status" aria-live="polite">
+      <span id="serverDot" class="status-dot status-dot--off" aria-hidden="true"></span>
+      <span id="serverStatus">comprobando servidor…</span>
+    </div>
+  </header>
+
+  <!-- 📦 CONTENIDO PRINCIPAL -->
+  <main class="layout">
+
+    <!-- 🧩 PANEL PRINCIPAL (CRUD) -->
+    <section class="panel panel--main" aria-labelledby="crud-title">
+
+      <h2 id="crud-title" class="sr-only">Gestión de montañas</h2>
+
+      <!-- 📝 FORMULARIO (CREATE / UPDATE) -->
+      <section aria-labelledby="form-title">
+        <header>
+          <h3 id="form-title">Formulario de montaña</h3>
+        </header>
+
+        <form id="mountainForm" class="task-form">
+
+          <input type="hidden" id="mountainId" />
+
+          <fieldset class="task-form__grid">
+            <legend class="sr-only">Datos de la montaña</legend>
+
+            <div class="task-form__row">
+              <label for="name">Nombre de la montaña</label>
+              <input type="text" id="name" maxlength="120" placeholder="Ej. Aconcagua" required />
+            </div>
+
+            <div class="task-form__row">
+              <label for="country">País</label>
+              <input type="text" id="country" maxlength="80" placeholder="Ej. Argentina" required />
+            </div>
+
+            <div class="task-form__row">
+              <label for="height">Altura (metros)</label>
+              <input type="number" id="height" min="1" step="1" placeholder="Ej. 6961" required />
+            </div>
+
+            <div class="task-form__row">
+              <label for="img">URL de la imagen</label>
+              <input type="url" id="img" placeholder="https://…" />
+            </div>
+
+          </fieldset>
+
+          <!-- 🖼️ PREVIEW -->
+          <figure class="image-preview" id="imagePreviewWrap" hidden>
+            <img id="imagePreview" alt="Vista previa de la montaña" />
+          </figure>
+
+          <!-- 🔘 ACCIONES -->
+          <div class="task-form__actions">
+            <button type="button" id="cancelEdit" class="btn btn--ghost" hidden>
+              Cancelar
+            </button>
+
+            <button type="submit" id="submitBtn" class="btn btn--primary">
+              Añadir montaña
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- 📋 TABLA -->
+      <section aria-labelledby="table-title">
+
+        <header class="table-toolbar">
+          <h3 id="table-title">Listado de montañas</h3>
+
+          <div class="filters">
+            <label for="countryFilter" class="sr-only">Filtrar por país</label>
+            <input type="text" id="countryFilter" class="country-filter" placeholder="Filtrar por país…" />
+          </div>
+
+          <button id="refreshBtn" class="btn btn--ghost btn--small">
+            ↻ Recargar
+          </button>
+        </header>
+
+        <div class="table-wrap" role="region" aria-label="Tabla de montañas">
+
+          <table class="task-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-img">Imagen</th>
+                <th scope="col">Montaña</th>
+                <th scope="col" class="col-country">País</th>
+                <th scope="col" class="col-height">Altura</th>
+                <th scope="col" class="col-actions">Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody id="mountainTableBody"></tbody>
+          </table>
+
+          <p id="emptyState" class="empty-state" hidden>
+            No hay montañas todavía. Añade la primera con el formulario de arriba.
+          </p>
+
+        </div>
+      </section>
+
+    </section>
+
+    <!-- 📡 PANEL LOG -->
+    <aside class="panel panel--log" aria-labelledby="log-title">
+
+      <header class="panel__header">
+        <h2 id="log-title">Peticiones HTTP</h2>
+
+        <button id="clearLog" class="btn btn--ghost btn--small">
+          Limpiar
+        </button>
+      </header>
+
+      <p class="panel__hint">
+        Cada acción del cliente genera una petición real al servidor.
+      </p>
+
+      <ul id="requestLog" class="request-log" aria-live="polite"></ul>
+
+    </aside>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
