@@ -304,6 +304,10 @@ Respuesta:
 ```
 
 ## Capturas de pantalla
+<img width="2662" height="1098" alt="image" src="https://github.com/user-attachments/assets/836ce541-97a8-4b58-a1e9-0e684e1bd067" />
+
+<img width="2622" height="1120" alt="image" src="https://github.com/user-attachments/assets/e446f4ba-6c04-4c13-bf2a-18bd265fb5b2" />
+
 
 ## Documentación de endpoints
 ### Endpoints disponibles
