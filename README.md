@@ -19,7 +19,7 @@ Cada montaña tiene:
 | Campo | Descripción | Ejemplo |
 |-------|-------------|---------|
 | `name` | Nombre del personaje | "Monte Fuji" |
-| `country` | Donde se encuentra ( Japón ) |
+| `country` | Donde se encuentra  | "( Japón )" |
 | `height` | msnm (Entero)| "3776" |
 | `img` | URL de su imagen | "https://example.com/fuji.jpg" |
 
