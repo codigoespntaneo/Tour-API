@@ -10,13 +10,84 @@ Una Plataforma desarrollada para una API REST completa utilizando FastAPI y una 
 ```
 proyecto/
 │
-├── backend/
-│   ├── main.py
-│   ├── models.py
-│   ├── database.py
-│   └── routes/
-│
-├── frontend/
+ API-FAST-CLASS-MOUNTAINS/
+  ├── .git/                          # Control de versiones
+  ├── .pytest_cache/                 # Caché de pytest
+  ├── __pycache__/                   # Caché de Python
+  ├── venv/                          # Entorno virtual
+  │
+  ├── .gitignore                     # Archivos ignorados por git
+  ├── conftest.py                    # Configuración de pytest
+  ├── main.py                        # Punto de entrada de la aplicación
+  ├── mountains.db                   # Base de datos SQLite
+  ├── requirements.txt               # Dependencias del proyecto
+  │
+  └── src/                           # Código fuente
+      ├── __init__.py
+      │
+      ├── shared/                    # Módulo compartido (código común)
+      │   ├── application/           # Servicios/casos de uso compartidos
+      │   │   └── __init__.py
+      │   ├── domain/                # Entidades y reglas de dominio compartidas
+      │   │   └── __init__.py
+      │   ├── infraestructure/       # Implementaciones técnicas compartidas
+      │   │   ├── __init__.py
+      │   │   └── api.py
+      │   └── test/                  # Tests del módulo shared
+      │       └── infraestructure/
+      │           └── test_help.py
+      │
+      └── mountains/                 # Módulo de montañas (dominio principal)
+          ├── __init__.py
+          │
+          ├── application/           # Casos de uso (lógica de aplicación)
+          │   ├── __init__.py
+          │   ├── create_mountain.py
+          │   ├── delete_mountain.py
+          │   ├── get_all_mountain.py
+          │   ├── get_mountain_by_id.py
+          │   └── update_mountain.py
+          │
+          ├── domain/                # Capa de dominio
+          │   ├── __init__.py
+          │   ├── exception.py       # Excepciones del dominio
+          │   ├── models.py          # Modelos de dominio
+          │   ├── repository.py      # Interfaces de repositorio
+          │   └── valid_object.py    # Objetos de valor / validaciones
+          │
+          ├── infraestructure/       # Capa de infraestructura
+          │   ├── __init__.py
+          │   ├── api.py             # Endpoints/rutas HTTP
+          │   └── repository.py      # Implementación del repositorio
+          │
+          ├── shared/                # Sub-módulo compartido específico de mountains
+          │   ├── application/
+          │   │   └── __init__.py
+          │   ├── domain/
+          │   │   └── __init__.py
+          │   ├── infraestructure/
+          │   │   ├── __init__.py
+          │   │   └── api.py
+          │   └── test/
+          │       └── infraestructure/
+          │           └── test_help.py
+          │
+          └── test/                  # Tests del módulo mountains
+              ├── application/
+              │   ├── test_create_mountain.py
+              │   ├── test_delete_mountain.py
+              │   ├── test_get_all_mountain.py
+              │   └── test_update_mountain.py
+              └── infraestructure/
+                  ├── api/
+                  │   ├── __init__.py
+                  │   ├── test_create_mountain.py
+                  │   └── test_mountain_endpoints.py
+                  └── repository/
+                      └── test_sql_model_mountain_repository.py
+|
+|
+├── Mountains-API/
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
