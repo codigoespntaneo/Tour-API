@@ -308,6 +308,86 @@ Respuesta:
 
 <img width="2622" height="1120" alt="image" src="https://github.com/user-attachments/assets/e446f4ba-6c04-4c13-bf2a-18bd265fb5b2" />
 
+## Un diagrama de flujo de la aplicación
+```
+        ┌─────────┐
+        │ Inicio  │
+        └────┬────┘
+             │
+             ▼
+   ┌─────────────────┐
+   │ Abrir aplicación│
+   └────────┬────────┘
+            │
+            ▼
+   ┌─────────────────┐
+   │ Iniciar sesión  │
+   └────────┬────────┘
+            │
+            ▼
+      ┌───────────────┐
+      │¿Datos válidos?│
+      └───┬──────┬────┘
+         Sí      No
+          │       │
+          ▼       ▼
+┌────────────────┐ ┌─────────────────┐
+│ Mostrar menú   │ │ Mostrar error   │
+└───────┬────────┘ └────────┬────────┘
+        │                   │
+        └──────────┬────────┘
+                   ▼
+        ┌─────────────────┐
+        │ ¿Salir?         │
+        └──────┬─────┬────┘
+             No      Sí
+              │       │
+              ▼       ▼
+        Regresa al   ┌──────┐
+           menú      │ Fin  │
+                     └──────┘
+```
+
+## Diagrama de arquitectura
+
+```
+                          ┌──────────────────────┐
+                          │      Cliente         │
+                          │ Web / Móvil / API    │
+                          └──────────┬───────────┘
+                                     │
+                                     ▼
+                      ┌────────────────────────────┐
+                      │ Adaptador de Entrada       │
+                      │ Controller REST            │
+                      └──────────┬─────────────────┘
+                                 │
+                           Puerto de Entrada
+                                 │
+                                 ▼
+                  ┌────────────────────────────────┐
+                  │       DOMINIO (NÚCLEO)         │
+                  │                                │
+                  │  Casos de Uso (Use Cases)      │
+                  │  Entidades                     │
+                  │  Reglas de Negocio             │
+                  │                                │
+                  └──────────┬─────────────────────┘
+                             │
+                       Puerto de Salida
+                             │
+          ┌──────────────────┴──────────────────┐
+          ▼                                     ▼
+┌────────────────────┐              ┌────────────────────┐
+│ Adaptador DB       │              │ Adaptador Externo  │
+│ Repository/JPA     │              │ API, Email, etc.   │
+└──────────┬─────────┘              └────────────────────┘
+           │
+           ▼
+    ┌───────────────┐
+    │ Base de Datos │
+    └───────────────┘
+```
 
 ## Documentación de endpoints
 ### Endpoints disponibles
